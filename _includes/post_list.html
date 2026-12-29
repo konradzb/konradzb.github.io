@@ -1,12 +1,12 @@
-{% if site.posts.size > 0 %}
-  <ul>
-    {% for post in site.posts %}
-      <li class="post-list-item">
-        <span class="home-date">
-          {{ post.date | date: site.theme_config.date_format }}»
-        </span>
-        <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
-      </li>
-    {% endfor %}
-  </ul>
+{% assign posts = include.posts | default: site.posts %}
+{% if posts.size > 0 %}
+<ul class="posts">
+  {% for post in posts %}
+  <li class="accent-{{ post.accent | default: 'blue' }}">
+    <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+    <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%-d %b %Y" }}</time>
+    {% if post.description %}<p>{{ post.description }}</p>{% endif %}
+  </li>
+  {% endfor %}
+</ul>
 {% endif %}

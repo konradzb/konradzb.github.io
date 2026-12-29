@@ -1,0 +1,6 @@
+<nav class="site-nav" aria-label="Main">
+  <a class="site-name" href="{{ "/" | relative_url }}">{{ site.title }}</a>
+  {% for item in site.data.home.navbar_entries %}
+  <a href="{{ item.url | relative_url }}">{{ item.title }}</a>
+  {% endfor %}
+</nav>

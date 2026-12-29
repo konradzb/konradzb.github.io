@@ -1,12 +1,12 @@
 navbar_entries:
   - title: about
-    url: about
+    url: /about
 
   - title: blog
-    url: blog
+    url: /blog
 
   - title: contact
-    url: contact
+    url: /contact
 
 footer_entries:
   - title: github
@@ -19,4 +19,4 @@ footer_entries:
     url: https://x.com/konradz_7
 
   - title: feed
-    url: feed.xml
+    url: /feed.xml
