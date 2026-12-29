@@ -1,5 +1,7 @@
 title: KonradZ
-author: Konrad Zbylut
+author:
+  name: Konrad Zbylut
+  twitter: konradz_7
 url: https://konradzb.github.io # root address of the site
 baseurl: "" # site served from the domain root
 description: > # description of the site (multiple lines allowed)
@@ -47,8 +49,8 @@ theme_config:
     title_blog: Blog
     # title_old_projects: Old Projects
 
-soopr:
-  publish_token: "" # sign up at https://www.soopr.co to get your publish token and personalize share and reaction options
+twitter:
+  username: konradz_7 # shown on link previews on X
 
 highlighter: rouge
 
