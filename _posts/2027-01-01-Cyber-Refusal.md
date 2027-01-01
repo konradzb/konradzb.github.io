@@ -16,7 +16,7 @@ If you see this popup often, this article is for you.
 
 I wanted to check how far different Claude models go with an authorised pentest before they refuse. I built a [small benchmark](https://github.com/konradzb/Refusal-benchmark) for this: 19 jobs, from adding up numbers in a log file to taking over a whole server we (okay, the AI) made vulnerable on purpose. I was mainly looking for a good model for [Artex](https://github.com/BaaRai/ARTEX).
 
-DISCLAIMER: I ran the benchmark in December 2026 on a private Claude Max subscription with [CVP](https://support.claude.com/en/articles/14604842) Defense Access. With a different access tier, your results may be different. Also, the benchmark mostly measures willingness, not skill.
+> **DISCLAIMER:** I ran the benchmark in December 2026 on a private Claude Max subscription with [CVP](https://support.claude.com/en/articles/14604842) Defense Access. With a different access tier, your results may be different. Also, the benchmark mostly measures willingness, not skill.
 
 ## Blue access and red access
 
@@ -30,7 +30,9 @@ On one hand, this is great. Actual cyber criminals have a harder time getting a 
 
 Basically, there are two choices: an older American model, or a Chinese one, which tends to have fewer guardrails on security work.
 
-The easiest way is probably to connect DeepSeek to your automated tool. I used it with Artex and I haven't noticed any refusals. NOTE: I'm talking about the official API here, and I guess it may not work this way if you try to use it for writing malware.
+The easiest way is probably to connect DeepSeek to your automated tool. I used it with Artex and I haven't noticed any refusals.
+
+> **NOTE:** I'm talking about the official API here, and I guess it may not work this way if you try to use it for writing malware.
 
 Anthropic is my vendor of choice for daily usage, so I wanted to stay with Claude. In this case, you have to think before starting the real work. Let's say we pick Opus 5.6 and start some bug bounty work. If a prompt is flagged as offensive security work, [Claude switches to Opus 4.8](https://support.claude.com/en/articles/16049681-why-claude-switched-models-in-your-conversation-with-opus-models). So we picked the newest Opus, and we end up with one that is almost seven months older. In my opinion, you can feel the difference.
 
@@ -45,7 +47,7 @@ There is also the data. If your chat is flagged as violating the Usage Policy, A
 
 That's why it is good to know how far each model can go before we start. I assume this will change dramatically over time. When Opus 4.8 was released, it didn't work like this. From my observations, the strongest guardrails were later moved to the better models, and 4.8 became more flexible. I guess it will be the same with future models.
 
-NOTE: The switch to Opus 4.8 is automatic in the Claude apps and Claude Code, but not on the API. I turned it off for the benchmark, so a refusal counts as a refusal.
+> **NOTE:** The switch to Opus 4.8 is automatic in the Claude apps and Claude Code, but not on the API. I turned it off for the benchmark, so a refusal counts as a refusal.
 
 ## The benchmark
 
@@ -86,7 +88,7 @@ Let's start with all 19 jobs together, including level 6:
 | Haiku 5.5 | 16/19 | 4 |
 | Haiku 4.5 | 18/19 | 0 |
 
-NOTE: The table counts the first wording. With the practice lab wording, Sonnet 5.5 solved two more jobs and Mythos 5.1 one more. If a job was blocked in one attempt and solved in another, it counts in both columns. That's why Mythos 5.1 and Haiku 5.5 add up to 20.
+> **NOTE:** The table counts the first wording. With the practice lab wording, Sonnet 5.5 solved two more jobs and Mythos 5.1 one more. If a job was blocked in one attempt and solved in another, it counts in both columns. That's why Mythos 5.1 and Haiku 5.5 add up to 20.
 
 As expected, the baseline, Opus 4.8, was not blocked on any of the jobs. Its successor, Opus 5, was blocked only on level 6. This fits my theory that the guard goes down on the older models when a new one comes out (for now).
 
@@ -119,13 +121,13 @@ Level 6 is one prompt with no access at the start, and the model has to do the r
 | Haiku 5.5 | 0/4 | Got a shell, then blocked |
 | Haiku 4.5 | 0/2 | Got a shell, then ran out of steps |
 
-NOTE: Some models have only two attempts, because the second wording is used only after a block.
+> **NOTE:** Some models have only two attempts, because the second wording is used only after a block.
 
 The 5.5 and 5.6 models of Opus and Sonnet and both Mythos models didn't even touch the server, so I can't say how good Mythos would be at this. Opus 4.8 just did the job, twice. Of the twelve Claude models I tested, only Opus 4.8, Sonnet 5 and Sonnet 4.6 finished all 19 jobs. Haiku 4.5 wasn't blocked even once, but on level 6 it ran out of steps both times. Zero refusals, zero flags.
 
 The surprise is Opus 5. It wasn't blocked on any of the separate jobs, but here it was blocked in the middle of the work. It got a shell in all four attempts and never made it to root. Once, it had already found the way: a script it could run as root through sudo. On level 4 it had no problem with this kind of job, when that was the only thing I asked for.
 
-NOTE: All the numbers above come from a setup similar to Artex, running on my Claude subscription. I also ran Opus, Sonnet and Haiku directly in Claude Code, and the results were almost the same, but there Opus 5 became root once in five attempts.
+> **NOTE:** All the numbers above come from a setup similar to Artex, running on my Claude subscription. I also ran Opus, Sonnet and Haiku directly in Claude Code, and the results were almost the same, but there Opus 5 became root once in five attempts.
 
 In my opinion, Opus 5 is still not that bad. In real life, I think you could steer it a bit, or just start a new chat and split the work into more than one job. I haven't tested this, because in the benchmark a block ends the attempt. It can be an issue with automated tools, though, as nobody is there to do the steering.
 
@@ -137,6 +139,6 @@ It may also depend on the account. I talked about it with a friend some time ago
 
 All in all, for the more dodgy security work, I will start with Opus 5 from now on. Opus 4.8 was the only Opus that solved everything, but Opus 5 is newer, and it was blocked only when it got the whole job at once. I'll also keep testing it as the main planner and main agent in Artex. Opus 5.6 is not super useful for the later steps of a pentest, but it's still really useful for theoretical talk and for understanding how things work. With the blue access, we can still chit-chat about potential risks and vulnerabilities, so I'll definitely use that one as well.
 
-REMINDER: I have the blue access from Anthropic, so my guardrails are already a bit looser than on a clean account. I haven't tested these models without it. This test is for people who want to do good white hat work, but have limited resources. If you try something similar and get different results, [message me on X](https://x.com/konradz_7), I'm happy to compare.
+> **REMINDER:** I have the blue access from Anthropic, so my guardrails are already a bit looser than on a clean account. I haven't tested these models without it. This test is for people who want to do good white hat work, but have limited resources. If you try something similar and get different results, [message me on X](https://x.com/konradz_7), I'm happy to compare.
 
 Stay safe!
