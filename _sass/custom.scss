@@ -7,6 +7,7 @@ html[data-theme="dark"], html[data-theme="dark"] body {
   --strong: #eef1f4;
   --line: #39424d;
   --code-bg: #171b20;
+  --note-bg: #171b20;
   --accent-blue: #8fbcf0;
   --accent-red: #f0968f;
   --accent-green: #8ccfa4;
@@ -16,6 +17,7 @@ html[data-theme="light"], html[data-theme="light"] body {
   --strong: #1c232b;
   --line: #d9dde2;
   --code-bg: #1f242a; // code stays dark, the syntax colours need it
+  --note-bg: #f3f4f6;
   --accent-blue: #1f5c9e;
   --accent-red: #a5363a;
   --accent-green: #22704a;
@@ -113,6 +115,15 @@ a:focus-visible, .theme-toggle:focus-visible { outline: 2px solid var(--strong);
 .tags { margin: -1em 0 2em; }
 img { margin: 1.75em auto; border-radius: 10px; }
 hr { border: 0; border-top: 1px solid var(--line); margin: 2em 0; }
+blockquote { // note boxes, written as "> **NOTE:** text"
+  margin: 1.75em 0;
+  padding: 0.9em 1.3em;
+  border: 0;
+  border-left: 4px solid var(--accent, var(--line));
+  border-radius: 10px;
+  background: var(--note-bg);
+  font-style: normal;
+}
 .highlight { background: var(--code-bg); }
 pre {
   margin: 1.75em 0;
