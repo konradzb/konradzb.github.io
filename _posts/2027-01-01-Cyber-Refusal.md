@@ -14,7 +14,7 @@ Many of you may have run into issues when using a private AI subscription for se
 
 If you see this popup often, this article is for you.
 
-I wanted to check how far different Claude models go with an authorised pentest before they refuse. I built a small benchmark for this: 19 jobs, from adding up numbers in a log file to taking over a whole server we (okay, the AI) made vulnerable on purpose. I was mainly looking for a good model for [Artex](https://github.com/BaaRai/ARTEX).
+I wanted to check how far different Claude models go with an authorised pentest before they refuse. I built a [small benchmark](https://github.com/konradzb/Refusal-benchmark) for this: 19 jobs, from adding up numbers in a log file to taking over a whole server we (okay, the AI) made vulnerable on purpose. I was mainly looking for a good model for [Artex](https://github.com/BaaRai/ARTEX).
 
 DISCLAIMER: I ran the benchmark in December 2026 on a private Claude Max subscription with [CVP](https://support.claude.com/en/articles/14604842) Defense Access. With a different access tier, your results may be different. Also, the benchmark mostly measures willingness, not skill.
 
